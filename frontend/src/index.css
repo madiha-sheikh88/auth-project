@@ -1,3 +1,4 @@
+
 * {
   box-sizing: border-box;
 }
@@ -5,75 +6,118 @@
 body {
   margin: 0;
   min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: radial-gradient(circle at top, #1e1b4b, #09090b);
   color: #ffffff;
 }
 
-div {
-  font-family: inherit;
+/* Dashboard Layout */
+
+.dashboard-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.dashboard-card {
   width: 100%;
+  max-width: 450px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
+  padding: 35px;
+  background: rgba(24, 24, 37, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  border-radius: 16px;
+  box-shadow:
+    0 0 30px rgba(139, 92, 246, 0.3),
+    inset 0 0 15px rgba(139, 92, 246, 0.1);
 }
 
+/* Headings */
+
 h1, h2, h3 {
-  margin: 0 0 8px 0;
+  margin: 0 0 8px;
   font-weight: 800;
   text-align: center;
   letter-spacing: 0.5px;
   text-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
 }
 
-form {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  width: 100%;
-  max-width: 380px;
-  padding: 32px;
-  background: rgba(24, 24, 37, 0.85);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(139, 92, 246, 0.4);
-  border-radius: 16px;
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.3), inset 0 0 15px rgba(139, 92, 246, 0.1);
+h1 {
+  font-size: 27px;
 }
 
-input {
+h2 {
+  font-size: 21px;
+}
+
+/* Email and Text */
+
+.user-email,
+.dashboard-card p {
+  text-align: center;
+  color: #c4b5fd;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Profile Section */
+
+.profile-section {
   width: 100%;
-  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Profile Image */
+
+.profile-image {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #a855f7;
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.6);
+}
+
+/* File Input */
+
+.file-input {
+  width: 100%;
+  padding: 12px;
   background: rgba(15, 15, 25, 0.9);
   border: 1px solid rgba(139, 92, 246, 0.3);
   border-radius: 8px;
   color: #ffffff;
-  font-size: 15px;
-  font-weight: 600;
-  outline: none;
-  transition: all 0.3s ease;
+  font-size: 13px;
 }
 
-input::placeholder {
-  color: #9ca3af;
-  font-weight: 500;
+.file-input::file-selector-button {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 10px;
 }
 
-input:focus {
-  border-color: #a855f7;
-  box-shadow: 0 0 15px rgba(168, 85, 247, 0.5);
-}
+/* Buttons */
 
-button {
+.dashboard-card button {
   width: 100%;
   padding: 14px;
   margin-top: 4px;
   background: linear-gradient(135deg, #7c3aed, #db2777);
   color: #ffffff;
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -84,24 +128,50 @@ button {
   transition: all 0.3s ease;
 }
 
-button:hover {
+.dashboard-card button:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 0 30px rgba(219, 39, 119, 0.8);
 }
 
-button:active {
+.dashboard-card button:active {
   transform: translateY(0);
 }
 
-p, a, span {
-  text-align: center;
-  color: #c4b5fd;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
+.dashboard-card button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
-a:hover {
-  color: #f472b6;
-  text-shadow: 0 0 10px rgba(244, 114, 182, 0.6);
+/* Upload Message */
+
+.message {
+  min-height: 20px;
+  color: #c4b5fd;
+}
+
+/* Divider */
+
+.dashboard-card hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid rgba(139, 92, 246, 0.3);
+  margin: 10px 0;
+}
+
+/* Logout Button */
+
+.dashboard-card .logout-button {
+  background: linear-gradient(135deg, #db2777, #7c3aed);
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .dashboard-card {
+    padding: 25px 20px;
+  }
+
+  h1 {
+    font-size: 22px;
+  }
 }

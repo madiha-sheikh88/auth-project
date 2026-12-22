@@ -85,13 +85,13 @@ export const login = async (req, res) => {
     );
 
 //set cookie with token in browser
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "development",
-      // sameSite: "lax",
-      // maxAge: 24 * 60 * 60 * 1000,
-      path: "/"
-    });
+res.cookie("token", token, {
+  httpOnly: true,
+  secure: false,
+  sameSite: "lax",
+  maxAge: 24 * 60 * 60 * 1000,
+  path: "/"
+});
 
     res.status(200).json({
       message: "Login successful",
@@ -99,7 +99,6 @@ export const login = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
-        token: token
       }
     });
 
@@ -114,8 +113,8 @@ export const login = async (req, res) => {
 export const logout = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "development",
-    // sameSite: "lax",
+    secure: false,
+    sameSite: "lax",
     path: "/"
   });
 

@@ -16,6 +16,16 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
     select: false
+  },
+   // Cloudinary profile picture
+  profileImage: {
+    type: String,
+    default: ""
+  },
+
+  profileImagePublicId: {
+    type: String,
+    default: ""
   }
 
 }, { timestamps: true });
